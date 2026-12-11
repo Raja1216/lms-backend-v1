@@ -132,12 +132,28 @@ export class SubjectService {
       },
       include: {
         courses: {
+          where: {
+            course: {
+              status: true,
+            },
+          },
           include: {
             course: true,
           },
         },
         chapters: {
-          orderBy: [{ chapter: { sortOrder: 'asc' } }],
+          where: {
+            chapter: {
+              status: true,
+            },
+          },
+          orderBy: [
+            {
+              chapter: {
+                sortOrder: 'asc',
+              },
+            },
+          ],
           include: {
             chapter: true,
           },
